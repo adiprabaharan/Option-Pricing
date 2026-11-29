@@ -1,16 +1,12 @@
 import numpy as np
 
-def calc(p, prob, factor):
+def calc(p, prob, factor, N):
 
-    if len(p) > 1:
-        n=[]
-        for i in range(len(p) - 1):
-            n.append(factor * (prob * p[i] + (1 - prob) * p[i + 1]))
-        j = n.copy()
-        return calc(j, prob, factor)
-
-    else:
-        return p
+    while len(p) > 1:
+        for i in range(N):
+            p = factor*(prob*p[:-1] + (1-prob)*p[1:])
+        
+    return p
 
 class BinomialPricer:
     def __init__(self, m, c, N):
@@ -35,4 +31,4 @@ class BinomialPricer:
 
         price = self.c.payoff(price)
 
-        return calc(price, self.prob, factor)[0]
+        return calc(price, self.prob, factor, self.step)[0]
